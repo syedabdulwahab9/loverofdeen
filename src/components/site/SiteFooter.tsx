@@ -7,7 +7,7 @@ export function SiteFooter() {
   return (
     <footer className="relative bg-emerald-deep text-primary-foreground islamic-pattern">
       <div className="h-1 bg-gold-gradient" />
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3 [&>div]:min-w-0">
         <div>
           <p className="font-display text-xl font-bold text-gold">{s.siteName}</p>
           <p className="font-display text-sm uppercase tracking-[0.3em] text-gold-light">{s.subtitle}</p>
@@ -25,7 +25,7 @@ export function SiteFooter() {
         <div>
           <p className="font-display font-semibold text-gold">Get in Touch</p>
           <ul className="mt-4 space-y-2 text-sm text-primary-foreground/80">
-            <li>Email: <a href={`mailto:${s.email}`} className="hover:text-gold">{s.email}</a></li>
+            <li className="break-words [overflow-wrap:anywhere]">Email: <a href={`mailto:${s.email}`} className="hover:text-gold">{s.email}</a></li>
             <li>Phone / WhatsApp: <a href={`https://wa.me/${s.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="hover:text-gold">{s.phone}</a></li>
             <li>{s.social}</li>
           </ul>

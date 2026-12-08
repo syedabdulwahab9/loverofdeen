@@ -60,7 +60,7 @@ function Index() {
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-gold/50 bg-gold/40 shadow-elegant md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="bg-card px-6 py-8 text-center">
-              <p className="font-display text-3xl font-bold text-primary">{s.number}</p>
+              <p className="font-sans text-3xl font-bold tracking-tight text-primary">{s.number}</p>
               <p className="mt-1 text-sm font-medium tracking-wide text-muted-foreground">{s.label}</p>
             </div>
           ))}
