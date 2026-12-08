@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { navLinks } from "./data";
+import { useContent } from "@/lib/content";
 
 /** The slide-in menu leaves out Donate: the owner asked for it to be removed from this menu. */
 const menuLinks = navLinks.filter((l) => l.to !== "/donate");
@@ -13,6 +14,7 @@ const TOGGLE_ID = "site-menu-toggle";
  */
 export function SiteHeader() {
   const toggle = useRef<HTMLInputElement>(null);
+  const { heroImage } = useContent("home");
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const close = () => { if (toggle.current) toggle.current.checked = false; };
   useEffect(close, [pathname]);
@@ -53,7 +55,8 @@ export function SiteHeader() {
       <label htmlFor={TOGGLE_ID} aria-hidden="true" className="site-menu-backdrop fixed inset-0 z-40" />
       <nav
         aria-label="Main menu"
-        className="site-menu-panel islamic-pattern fixed inset-y-0 right-0 z-50 w-[70vw] max-w-[400px] overflow-y-auto overscroll-contain border-l-2 border-gold/60 bg-primary shadow-elegant"
+        className="site-menu-panel fixed inset-y-0 right-0 z-50 w-[70vw] max-w-[400px] overflow-y-auto overscroll-contain border-l-2 border-gold/60 bg-emerald-deep bg-cover bg-center shadow-elegant"
+        style={{ backgroundImage: `linear-gradient(color-mix(in oklab, var(--color-emerald-deep) 78%, transparent), color-mix(in oklab, var(--color-emerald-deep) 78%, transparent)), url("${heroImage}")` }}
       >
         <div className="flex items-center justify-between border-b border-gold/30 px-6 py-5">
           <span className="font-display text-sm font-bold tracking-[0.3em] text-gold">MENU</span>
