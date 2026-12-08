@@ -1,0 +1,72 @@
+[
+ {
+  "capability": "code",
+  "source": "github syedabdulwahab9/loverofdeen (same Lovable TanStack template)",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": ""
+ },
+ {
+  "capability": "schema",
+  "source": "drizzle/migrations/0000_migration.sql (user_roles, site_content, has_role, first-admin trigger, media policies)",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": ""
+ },
+ {
+  "capability": "records",
+  "source": "site_content rows in source Lovable Cloud project",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "no export in repo; site falls back to defaults in data.ts; ask user for export if they edited content in the old admin"
+ },
+ {
+  "capability": "auth identities",
+  "source": "single admin, username mapped to <username>@admin.loverofdeen.app",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "admin account must be created in the new backend"
+ },
+ {
+  "capability": "authorization",
+  "source": "user_roles + has_role RLS",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "verify once an admin account exists"
+ },
+ {
+  "capability": "uploaded file bytes",
+  "source": "private media bucket (admin uploads, signed URLs)",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "bucket created; any files uploaded through the old admin are not in the repo"
+ },
+ {
+  "capability": "assets",
+  "source": "src/assets/*.asset.json pointing at source project CDN",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "logo and hero re-hosted from user uploads; 5 unused pointers still reference the source project"
+ },
+ {
+  "capability": "auth settings",
+  "source": "sign-ups disabled",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": ""
+ },
+ {
+  "capability": "external providers",
+  "source": "none (WhatsApp links only)",
+  "outcome": "n/a",
+  "status": "verified",
+  "next_action": ""
+ },
+ {
+  "capability": "verification",
+  "source": "",
+  "outcome": "",
+  "status": "pending",
+  "next_action": "admin sign-in and save flow unverified until admin account exists"
+ }
+]
