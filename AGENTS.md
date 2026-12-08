@@ -35,3 +35,4 @@ use the editor.
 - Admin editor is generic: src/components/admin/ContentEditor.tsx renders any section of `defaults` in data.ts; add a field to defaults and it appears in the admin automatically. Why: owner must edit everything without code changes.
 - Admin uploads go to the private `media` bucket and are stored as 10-year signed URLs (public buckets are blocked in this workspace).
 - Admin login maps username to synthetic email `<username>@admin.loverofdeen.app`; sign-ups are disabled in auth config. Why: owner wants username-only login, no public accounts.
+- Site images are real files in public/images, referenced by absolute lowercase paths ("/images/name.png"); never use .asset.json CDN pointers. Why: the owner deploys from GitHub to their own hosting, where Lovable CDN URLs 404, and admin-saved content stores these paths, so they must stay stable.

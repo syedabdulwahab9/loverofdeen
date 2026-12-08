@@ -1,4 +1,3 @@
-import emblem from "@/assets/lover-of-deen-logo-emblem.png.asset.json";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { navLinks } from "./data";
@@ -19,7 +18,7 @@ export function SiteHeader() {
       <div className="h-1 bg-gold-gradient" />
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 sm:py-4">
         <Link to="/" className="mr-auto flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5" aria-label="Lover of Deen Institution Online — Home">
-          <img src={emblem.url} alt="Lover of Deen Institution Online logo" width={1147} height={866} decoding="async" fetchPriority="high" className="h-[46px] w-auto shrink-0 object-contain sm:h-[56px]" />
+          <img src="/images/lover-of-deen-emblem.png" alt="Lover of Deen Institution Online logo" width={1147} height={866} decoding="async" fetchPriority="high" className="h-[46px] w-auto shrink-0 object-contain sm:h-[56px]" />
           <span className="flex min-w-0 flex-col items-center leading-none pt-[14px] sm:pt-[10px]">
             <span className="font-display text-[19px] font-bold uppercase tracking-[0.08em] text-primary sm:text-[23px]">Lover of Deen</span>
             <span className="mt-[9px] rounded-[4px] bg-gold-gradient px-3 py-[3px] font-display text-[7px] font-bold uppercase tracking-[0.32em] text-accent-foreground shadow-sm sm:text-[8.5px]">Institution</span>

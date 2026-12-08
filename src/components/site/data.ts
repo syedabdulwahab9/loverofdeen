@@ -1,5 +1,3 @@
-import heroAsset from "@/assets/mosque-arches.jpg.asset.json";
-import logoAsset from "@/assets/lover-of-deen-logo-clear.png.asset.json";
 
 export const navLinks = [
   { to: "/", label: "Home" },
@@ -17,7 +15,7 @@ export const navLinks = [
 /** Default content for every editable section. The admin panel overrides any of it. */
 export const defaults = {
   settings: {
-    logo: logoAsset.url,
+    logo: "/images/lover-of-deen-logo.png",
     siteName: "Lover of Deen",
     subtitle: "Institution Online",
     tagline: "Knowledge | Character | A Brighter Tomorrow",
@@ -28,7 +26,7 @@ export const defaults = {
     social: "Instagram · Facebook · YouTube",
   },
   home: {
-    heroImage: heroAsset.url,
+    heroImage: "/images/mosque-arches.png",
     bismillah: "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
     eyebrow: "Knowledge · Character · A Brighter Tomorrow",
     heroTitle: "Learn, Grow and Strengthen Your Deen",
