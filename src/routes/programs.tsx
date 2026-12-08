@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, SectionTitle } from "@/components/site/PageHero";
 import { useContent } from "@/lib/content";
 import { pageHead } from "@/lib/head";
+import { messages, whatsappLink } from "@/lib/messages";
 
 export const Route = createFileRoute("/programs")({
   head: () => pageHead("Courses and Programmes", "Tajweed, Qur’an with translation, Namaz training, Nikah course, workshops and more.", "/programs"),
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/programs")({
 function Page() {
   const c = useContent("programmes");
   const settings = useContent("settings");
-  const wa = (title: string) => `https://wa.me/${settings.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Assalamu Alaikum wa Rahmatullahi wa Barakatuh 🌙\n\nI came across the *${title}* at Lover of Deen Institution Online and my heart is inclined to learn, in sha Allah. Could you kindly share the details — schedule, fee and how to join?\n\nJazakAllahu Khairan 🤍`)}`;
+  const wa = (title: string) => whatsappLink(settings.whatsapp, messages.course(title));
   return (
     <>
       <PageHero eyebrow="Courses and Programmes" title="Courses & Activities" text={c.intro} />

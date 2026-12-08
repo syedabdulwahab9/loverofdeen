@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { navLinks } from "./data";
 import { useContent } from "@/lib/content";
+import { emailLink, messages, whatsappLink } from "@/lib/messages";
 
 export function SiteFooter() {
   const s = useContent("settings");
@@ -25,8 +26,8 @@ export function SiteFooter() {
         <div>
           <p className="font-display font-semibold text-gold">Get in Touch</p>
           <ul className="mt-4 space-y-2 text-sm text-primary-foreground/80">
-            <li className="break-words [overflow-wrap:anywhere]">Email: <a href={`mailto:${s.email}`} className="hover:text-gold">{s.email}</a></li>
-            <li>Phone / WhatsApp: <a href={`https://wa.me/${s.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="hover:text-gold">{s.phone}</a></li>
+            <li className="break-words [overflow-wrap:anywhere]">Email: <a href={emailLink(s.email)} className="hover:text-gold">{s.email}</a></li>
+            <li>Phone / WhatsApp: <a href={whatsappLink(s.whatsapp, messages.general())} target="_blank" rel="noopener noreferrer" className="hover:text-gold">{s.phone}</a></li>
             <li>{s.social}</li>
           </ul>
         </div>

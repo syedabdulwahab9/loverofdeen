@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SectionTitle } from "@/components/site/PageHero";
 import { useContent } from "@/lib/content";
 import { BookOpen, HeartHandshake, MessageCircle, Moon, Star } from "lucide-react";
+import { messages, whatsappLink } from "@/lib/messages";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,11 +30,7 @@ function Index() {
   const { posts } = useContent("news");
   const featured = groups.map((g) => g.items[0]).filter((p) => p !== undefined).slice(0, 3);
   const stats = h.stats;
-  const wa = String(settings.whatsapp ?? "").replace(/\D/g, "");
-  const waLink = (title: string) =>
-    `https://wa.me/${wa}?text=${encodeURIComponent(
-      `Assalamu Alaikum 🌙 I would like to know more about "${title}". Could you kindly share the details, timings and fees? JazakAllahu Khairan 🤍`,
-    )}`;
+  const waLink = (title: string) => whatsappLink(settings.whatsapp, messages.course(title));
   return (
     <>
       {/* Hero */}

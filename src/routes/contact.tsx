@@ -3,6 +3,7 @@ import { MessageCircle, Phone, MessageSquare, Mail, BookOpen, Globe, ArrowUpRigh
 import { PageHero } from "@/components/site/PageHero";
 import { useContent } from "@/lib/content";
 import { pageHead } from "@/lib/head";
+import { emailLink, messages, whatsappLink } from "@/lib/messages";
 
 export const Route = createFileRoute("/contact")({
   head: () => pageHead("Contact Us", "Get in touch about courses, support or questions.", "/contact"),
@@ -12,15 +13,14 @@ export const Route = createFileRoute("/contact")({
 function Page() {
   const c = useContent("contact");
   const s = useContent("settings");
-  const wa = String(s.whatsapp ?? "").replace(/\D/g, "");
   const tel = String(s.phone ?? "").replace(/[^\d+]/g, "");
-  const hello = encodeURIComponent("Assalamu Alaikum 🌙 I would like to know more about Lover of Deen Institution Online.");
+  const hello = whatsappLink(s.whatsapp, messages.general());
   const options = [
-    { k: "WhatsApp Chat", v: s.phone, href: `https://wa.me/${wa}?text=${hello}`, icon: MessageCircle, ext: true },
+    { k: "WhatsApp Chat", v: s.phone, href: hello, icon: MessageCircle, ext: true },
     { k: "Call Us", v: s.phone, href: `tel:${tel}`, icon: Phone },
     { k: "Send SMS", v: s.phone, href: `sms:${tel}`, icon: MessageSquare },
-    { k: "Email", v: s.email, href: `mailto:${s.email}`, icon: Mail },
-    { k: "Course Enquiry", v: "Ask about any course on WhatsApp", href: `https://wa.me/${wa}?text=${encodeURIComponent("Assalamu Alaikum 🌙 Could you kindly share the list of current courses, timings and fees? JazakAllahu Khairan 🤍")}`, icon: BookOpen, ext: true },
+    { k: "Email", v: s.email, href: emailLink(s.email), icon: Mail },
+    { k: "Course Enquiry", v: "Ask about any course on WhatsApp", href: whatsappLink(s.whatsapp, messages.courseList()), icon: BookOpen, ext: true },
     { k: "Social", v: s.social, href: "", icon: Globe },
   ];
   return (
@@ -56,7 +56,7 @@ function Page() {
         <div className="mt-12 rounded-2xl border border-gold/40 bg-primary px-6 py-8 text-center">
           <p className="font-display text-lg font-bold text-primary-foreground">Prefer a quick reply?</p>
           <p className="mt-2 text-sm text-primary-foreground/80">Message us on WhatsApp and we'll get back to you, in shā’ Allāh.</p>
-          <a href={`https://wa.me/${wa}?text=${hello}`} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-gold-gradient px-6 py-3 font-display text-sm font-bold tracking-wider text-accent-foreground transition-transform hover:scale-105">
+          <a href={hello} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-gold-gradient px-6 py-3 font-display text-sm font-bold tracking-wider text-accent-foreground transition-transform hover:scale-105">
             <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
           </a>
         </div>

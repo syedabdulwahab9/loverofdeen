@@ -10,3 +10,4 @@
 - [x] Site builds as plain pages that work on the owner's own hosting (verified on a plain file server)
 - [ ] Owner's domain: needs the new build uploaded (folder dist/client) — waiting on the owner; admin sign-in and save not re-tested this turn
 - [x] Menu background: light cream with the Islamic pattern (replaces the photo)
+- [x] Formal ready-written WhatsApp and email messages, no emojis, on every contact link

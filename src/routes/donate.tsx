@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { PageHero, SectionTitle, cardClass } from "@/components/site/PageHero";
 import { useContent } from "@/lib/content";
 import { pageHead } from "@/lib/head";
+import { messages, whatsappLink } from "@/lib/messages";
 
 export const Route = createFileRoute("/donate")({
   head: () => pageHead("Donations and Support", "Support the institution and help keep Islamic learning accessible.", "/donate"),
@@ -25,8 +26,8 @@ function Page() {
   const upi = vpa
     ? `upi://pay?pa=${encodeURIComponent(vpa)}&pn=${encodeURIComponent(String(c.payeeName ?? ""))}&cu=INR&tn=${encodeURIComponent(note)}${amt ? `&am=${amt}.00` : ""}`
     : "";
-  const waMsg = `Assalamu Alaikum 🌙\n\nI have sent a donation${shown ? ` of ₹${shown}` : ""}${monthly ? " (every month)" : ""} to Lover of Deen Institution Online. May Allah accept it from you. 🤍`;
-  const waMonthly = "Assalamu Alaikum 🌙\n\nI would like to give a monthly donation to Lover of Deen Institution Online. Please guide me how to set it up. JazakAllahu Khairan 🤍";
+  const waMsg = messages.donated(shown, monthly);
+  const waMonthly = messages.monthlyDonation();
 
   const copy = (t: string) => { void navigator.clipboard?.writeText(t).then(() => toast.success("Copied")); };
   const share = async () => {
@@ -121,8 +122,8 @@ function Page() {
 
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             {upi && <a href={upi} className="rounded-full bg-gold-gradient px-8 py-3 font-display text-sm font-bold text-accent-foreground">Pay with UPI app</a>}
-            <a href={`https://wa.me/${wa}?text=${encodeURIComponent(waMsg)}`} target="_blank" rel="noopener noreferrer" className="rounded-full border-2 border-gold px-8 py-3 font-display text-sm font-bold text-gold">I have donated — tell us on WhatsApp</a>
-            <a href={`https://wa.me/${wa}?text=${encodeURIComponent(waMonthly)}`} target="_blank" rel="noopener noreferrer" className="rounded-full border-2 border-gold/60 px-8 py-3 font-display text-sm font-bold text-gold/90">Set up a monthly donation</a>
+            <a href={whatsappLink(wa, waMsg)} target="_blank" rel="noopener noreferrer" className="rounded-full border-2 border-gold px-8 py-3 font-display text-sm font-bold text-gold">I have donated — tell us on WhatsApp</a>
+            <a href={whatsappLink(wa, waMonthly)} target="_blank" rel="noopener noreferrer" className="rounded-full border-2 border-gold/60 px-8 py-3 font-display text-sm font-bold text-gold/90">Set up a monthly donation</a>
           </div>
           <div className="mt-5 flex justify-center">
             <button type="button" onClick={() => void share()} className="text-sm font-semibold text-primary-foreground/80 underline-offset-4 hover:text-gold hover:underline">Share this page with family &amp; friends</button>
