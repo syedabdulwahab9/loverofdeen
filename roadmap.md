@@ -7,3 +7,4 @@
 - [x] Menu 70% wide (user changed from 80%), smoother/faster, bigger text, no Donate; responsive check; richer Activities page; make the digit 1 in "1,000" read clearly
 - [x] Menu opens on the first tap without waiting for scripts, faster slide, no dark overlay behind it
 - [x] Menu background uses the home page photo
+- [ ] 404 and admin changes not showing on other devices — waiting on the user to say which web address they open

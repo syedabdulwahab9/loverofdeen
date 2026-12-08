@@ -11,7 +11,9 @@ export const contentQuery = queryOptions({
     for (const row of data) map[row.key] = row.data;
     return map;
   },
-  staleTime: 60_000,
+  // Kept short and re-checked every minute so a change saved in the admin panel reaches devices that already have the site open.
+  staleTime: 10_000,
+  refetchInterval: 60_000,
 });
 
 /** Returns saved content for a section, falling back to the defaults field by field. */
