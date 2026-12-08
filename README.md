@@ -22,3 +22,11 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deploying to your own hosting
+
+Run `npm run build`. The finished website is the folder `dist/client`: every page is a ready-made HTML file there
+(`index.html`, `about/index.html`, ...), together with the images and scripts. Upload the contents of that folder to
+your hosting, or, if the hosting builds from GitHub, set the build command to `npm run build` and the publish/output
+folder to `dist/client`. The `.env` file must stay in the repository: it tells the site where the admin panel's
+saved content lives, so every device shows the same content.

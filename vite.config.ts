@@ -14,5 +14,14 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // Every page is also written as a plain HTML file at build time, so the site can be served by
+    // ordinary static hosting (the owner deploys from GitHub to their own domain), not only by Lovable.
+    // /admin and /auth render nothing user-specific on the server: sign-in happens in the browser.
+    pages: [
+      { path: "/" }, { path: "/about" }, { path: "/mission" }, { path: "/programs" }, { path: "/activities" },
+      { path: "/team" }, { path: "/gallery" }, { path: "/news" }, { path: "/contact" }, { path: "/donate" },
+      { path: "/auth" }, { path: "/admin" },
+    ],
+    prerender: { enabled: true, autoStaticPathsDiscovery: false },
   },
 });
