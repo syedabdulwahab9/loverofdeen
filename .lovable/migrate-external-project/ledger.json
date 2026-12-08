@@ -24,15 +24,15 @@
   "capability": "auth identities",
   "source": "single admin, username mapped to <username>@admin.loverofdeen.app",
   "outcome": "migrate",
-  "status": "pending",
-  "next_action": "admin account must be created in the new backend"
+  "status": "verified",
+  "next_action": ""
  },
  {
   "capability": "authorization",
   "source": "user_roles + has_role RLS",
   "outcome": "migrate",
-  "status": "pending",
-  "next_action": "verify once an admin account exists"
+  "status": "verified",
+  "next_action": "admin role assigned by first-user trigger; sign-in reaches admin panel"
  },
  {
   "capability": "uploaded file bytes",
@@ -67,6 +67,6 @@
   "source": "",
   "outcome": "",
   "status": "pending",
-  "next_action": "admin sign-in and save flow unverified until admin account exists"
+  "next_action": "admin save/upload flow not exercised"
  }
 ]
