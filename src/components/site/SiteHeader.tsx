@@ -1,23 +1,30 @@
-import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 import { navLinks } from "./data";
 
 /** The slide-in menu leaves out Donate: the owner asked for it to be removed from this menu. */
 const menuLinks = navLinks.filter((l) => l.to !== "/donate");
 
+const TOGGLE_ID = "site-menu-toggle";
+
+/**
+ * The menu opens and closes through a hidden checkbox and CSS (see .site-menu-* in styles.css),
+ * so it responds to the very first tap, even before the page's scripts have finished loading.
+ */
 export function SiteHeader() {
-  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLInputElement>(null);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const close = () => { if (toggle.current) toggle.current.checked = false; };
+  useEffect(close, [pathname]);
   useEffect(() => {
-    if (!open) return undefined;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     window.addEventListener("keydown", onKey);
-    return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
-  }, [open]);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   return (
     <>
-    <header className="sticky top-0 z-50 border-b-2 border-gold/60 bg-card/95 backdrop-blur-md">
+    <input ref={toggle} id={TOGGLE_ID} type="checkbox" aria-label="Menu" className="site-menu-toggle sr-only" style={{ position: "fixed", top: 0, left: 0 }} />
+    <header className="sticky top-0 z-50 border-b-2 border-gold/60 bg-card">
       <div className="h-1 bg-gold-gradient" />
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 min-[360px]:gap-4 min-[360px]:px-4 sm:px-6 sm:py-4">
         <Link to="/" className="mr-auto flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5" aria-label="Lover of Deen Institution Online — Home">
@@ -31,43 +38,34 @@ export function SiteHeader() {
           <Link to="/donate" className="hidden sm:inline-block rounded-full bg-gold-gradient px-5 py-2.5 font-display text-[13px] font-bold tracking-wider text-accent-foreground shadow-elegant transition-transform hover:scale-105">
             Donate
           </Link>
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          aria-label={open ? "Close menu" : "Open menu"}
-          className="flex h-12 w-12 shrink-0 flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-gold bg-primary relative z-[60] transition-colors hover:bg-primary/90"
-        >
-          <span className={`h-0.5 w-6 rounded bg-gold transition-all duration-300 ${open ? "translate-y-2 rotate-45" : ""}`} />
-          <span className={`h-0.5 w-6 rounded bg-gold transition-all duration-300 ${open ? "opacity-0" : ""}`} />
-          <span className={`h-0.5 w-6 rounded bg-gold transition-all duration-300 ${open ? "-translate-y-2 -rotate-45" : ""}`} />
-        </button>
+          <label
+            htmlFor={TOGGLE_ID}
+            data-testid="menu-button"
+            className="site-menu-button relative z-[60] flex h-12 w-12 shrink-0 cursor-pointer touch-manipulation select-none flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-gold bg-primary transition-colors hover:bg-primary/90"
+          >
+            <span className="h-0.5 w-6 rounded bg-gold" />
+            <span className="h-0.5 w-6 rounded bg-gold" />
+            <span className="h-0.5 w-6 rounded bg-gold" />
+          </label>
         </div>
       </div>
     </header>
-      <div
-        onClick={() => setOpen(false)}
-        aria-hidden="true"
-        className={`fixed inset-0 z-40 bg-primary/50 transition-opacity duration-300 ease-out ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
-      />
+      <label htmlFor={TOGGLE_ID} aria-hidden="true" className="site-menu-backdrop fixed inset-0 z-40" />
       <nav
         aria-label="Main menu"
-        aria-hidden={!open}
-        className={`islamic-pattern fixed inset-y-0 right-0 z-50 w-[70vw] max-w-[400px] overflow-y-auto overscroll-contain border-l-2 border-gold/60 bg-primary shadow-elegant will-change-transform transition-[transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${open ? "visible translate-x-0" : "invisible translate-x-full"}`}
+        className="site-menu-panel islamic-pattern fixed inset-y-0 right-0 z-50 w-[70vw] max-w-[400px] overflow-y-auto overscroll-contain border-l-2 border-gold/60 bg-primary shadow-elegant"
       >
         <div className="flex items-center justify-between border-b border-gold/30 px-6 py-5">
           <span className="font-display text-sm font-bold tracking-[0.3em] text-gold">MENU</span>
-          <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/60 text-xl text-gold transition-colors hover:bg-gold/15">×</button>
+          <label htmlFor={TOGGLE_ID} data-testid="menu-close" aria-label="Close menu" className="flex h-10 w-10 cursor-pointer touch-manipulation select-none items-center justify-center rounded-full border border-gold/60 text-xl text-gold transition-colors hover:bg-gold/15">×</label>
         </div>
         <div className="grid px-6 py-3">
-          {menuLinks.map((l, i) => (
+          {menuLinks.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              tabIndex={open ? 0 : -1}
-              onClick={() => setOpen(false)}
-              style={{ transitionDelay: open ? `${60 + i * 25}ms` : "0ms" }}
-              className={`border-b border-gold/15 py-3.5 font-display text-[15px] font-semibold leading-snug tracking-wide text-primary-foreground transition-[transform,opacity,color,padding] duration-300 ease-out motion-reduce:transition-none hover:pl-1 sm:py-4 sm:text-base hover:text-gold ${open ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"}`}
+              onClick={close}
+              className="touch-manipulation border-b border-gold/15 py-3.5 font-display text-[15px] font-semibold leading-snug tracking-wide text-primary-foreground transition-colors hover:text-gold sm:py-4 sm:text-base"
             >
               {l.label}
             </Link>

@@ -5,3 +5,4 @@
 - [ ] Content edited through the old admin panel — waiting on user to say whether any exists
 - [x] Make every image work when the code is deployed from GitHub to the user's own domain
 - [x] Menu 70% wide (user changed from 80%), smoother/faster, bigger text, no Donate; responsive check; richer Activities page; make the digit 1 in "1,000" read clearly
+- [x] Menu opens on the first tap without waiting for scripts, faster slide, no dark overlay behind it
