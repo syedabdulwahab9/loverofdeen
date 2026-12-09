@@ -154,13 +154,13 @@ function Index() {
 
       {/* Support */}
       <section className="mx-auto max-w-7xl px-6 py-24">
-        <div className="relative overflow-hidden rounded-3xl bg-emerald-deep p-10 md:p-16">
-          <img src={h.heroImage} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-25" />
+        <div className="islamic-pattern-bold relative overflow-hidden rounded-3xl border-2 border-gold bg-secondary p-8 shadow-elegant sm:p-10 md:p-16">
+          <div className="absolute inset-x-0 top-0 h-1.5 bg-gold-gradient" />
           <div className="relative grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
             <div>
               <p className="font-display text-xs tracking-[0.35em] uppercase text-gold">{h.supportEyebrow}</p>
-              <h2 className="mt-3 font-display text-3xl font-bold text-primary-foreground md:text-4xl">{h.supportTitle}</h2>
-              <p className="mt-4 max-w-2xl font-serif text-lg text-primary-foreground/80">{h.supportText}</p>
+              <h2 className="mt-3 font-display text-3xl font-bold text-primary md:text-4xl">{h.supportTitle}</h2>
+              <p className="mt-4 max-w-2xl font-serif text-lg text-foreground/85">{h.supportText}</p>
             </div>
             <Link to="/donate" className="justify-self-start rounded-full bg-gold-gradient px-7 py-3 font-display text-sm font-bold tracking-wider text-accent-foreground shadow-elegant">{h.supportButton}</Link>
           </div>

@@ -1,12 +1,15 @@
 /** Helpers for the admin content editor: field kinds, labels and blank list items. */
+import { appearanceChoices } from "@/lib/appearance";
 
 const IMAGE_KEYS = new Set(["logo", "headerLogo", "heroImage", "image", "photo"]);
 const LONG_KEYS = new Set(["text", "intro", "bio", "summary", "description", "heroText", "welcomeText", "supportText", "contactText", "footerText", "boxText", "mission", "vision"]);
 
-export type FieldKind = "image" | "long" | "short";
+export type FieldKind = "image" | "color" | "choice" | "long" | "short";
 
 export function fieldKind(key: string, value: string): FieldKind {
   if (IMAGE_KEYS.has(key)) return "image";
+  if (key.endsWith("Color")) return "color";
+  if (key in appearanceChoices) return "choice";
   if (LONG_KEYS.has(key) || value.length > 90) return "long";
   return "short";
 }

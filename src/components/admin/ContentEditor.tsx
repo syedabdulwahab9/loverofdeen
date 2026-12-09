@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, ImagePlus, Loader2, Plus, Trash2 } from "lucide-rea
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { blankLike, fieldKind, humanize } from "@/lib/admin-content";
+import { appearanceChoices } from "@/lib/appearance";
 
 type Json = unknown;
 type Props = { value: Json; template: Json; onChange: (v: Json) => void; name?: string | undefined };
@@ -16,6 +17,29 @@ export function ContentEditor({ value, template, onChange, name }: Props) {
     const kind = fieldKind(key, value);
     const label = humanize(key || "text");
     if (kind === "image") return <ImageField label={label} value={value} onChange={onChange} />;
+    if (kind === "color") {
+      const hex = /^#[0-9a-f]{6}$/i.test(value) ? value : "#000000";
+      return (
+        <label className="block text-sm font-semibold text-foreground">
+          {label}
+          <span className="mt-1.5 flex items-center gap-3">
+            <input type="color" value={hex} onChange={(e) => onChange(e.target.value)} aria-label={`${label} picker`} className="h-11 w-14 shrink-0 cursor-pointer rounded-lg border border-input bg-background p-1" />
+            <input value={value} onChange={(e) => onChange(e.target.value)} placeholder="#000000" className={`${inputCls} mt-0 font-normal`} />
+          </span>
+        </label>
+      );
+    }
+    if (kind === "choice") {
+      const options = appearanceChoices[key] ?? [];
+      return (
+        <label className="block text-sm font-semibold text-foreground">
+          {label}
+          <select value={options.includes(value) ? value : options[0]} onChange={(e) => onChange(e.target.value)} className={`${inputCls} font-normal`}>
+            {options.map((o) => <option key={o} value={o}>{o}</option>)}
+          </select>
+        </label>
+      );
+    }
     return (
       <label className="block text-sm font-semibold text-foreground">
         {label}

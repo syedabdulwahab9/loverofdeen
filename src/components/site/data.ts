@@ -13,8 +13,11 @@ export const navLinks = [
   { to: "/donate", key: "donate" },
 ] as const;
 
+import { appearanceDefaults } from "@/lib/appearance";
+
 /** Default content for every editable section. The admin panel overrides any of it. */
 export const defaults = {
+  appearance: appearanceDefaults,
   settings: {
     logo: "/images/lover-of-deen-logo-640.png",
     siteName: "Lover of Deen",
@@ -290,6 +293,7 @@ export type Content = typeof defaults;
 export type ContentKey = keyof Content;
 
 export const sectionLabels: Record<ContentKey, string> = {
+  appearance: "Colours, Fonts and Size",
   settings: "Logo, Contact & Footer",
   home: "Home Page",
   about: "About Us",
