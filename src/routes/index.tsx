@@ -86,17 +86,17 @@ function Index() {
           </div>
         </div>
         <div>
-          <p className="font-display text-xs tracking-[0.35em] text-gold">WELCOME</p>
+          <p className="font-display text-xs tracking-[0.35em] uppercase text-gold">{h.welcomeEyebrow}</p>
           <h2 className="mt-3 font-display text-3xl font-bold text-primary md:text-4xl">{h.welcomeTitle}</h2>
           <p className="mt-6 font-serif text-lg leading-relaxed text-foreground/80">{h.welcomeText}</p>
-          <Link to="/about" className="mt-8 inline-block border-b-2 border-gold pb-1 font-display text-sm font-bold tracking-wider text-primary hover:text-gold">Read our story →</Link>
+          <Link to="/about" className="mt-8 inline-block border-b-2 border-gold pb-1 font-display text-sm font-bold tracking-wider text-primary hover:text-gold">{h.welcomeLink}</Link>
         </div>
       </section>
 
       {/* Values */}
       <section className="bg-emerald-deep islamic-pattern py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionTitle eyebrow="OUR MISSION & VALUES" title={h.valuesTitle} light />
+          <SectionTitle eyebrow={h.valuesEyebrow} title={h.valuesTitle} light />
           <p className="mx-auto mt-6 max-w-2xl text-center font-serif text-lg text-primary-foreground/80">{mission}</p>
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {values.map((v) => (
@@ -112,7 +112,7 @@ function Index() {
 
       {/* Programmes */}
       <section className="mx-auto max-w-7xl px-6 py-24">
-        <SectionTitle eyebrow="FEATURED PROGRAMMES" title={h.programmesTitle} />
+        <SectionTitle eyebrow={h.programmesEyebrow} title={h.programmesTitle} />
         <div className="mt-14 grid gap-8 md:grid-cols-3">
           {featured.map((p, i) => {
             const Icon = [BookOpen, Moon, HeartHandshake][i] ?? BookOpen;
@@ -123,20 +123,20 @@ function Index() {
                 <h3 className="mt-6 font-display text-xl font-bold text-primary">{p.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.summary}</p>
                 <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-gold">{p.audience}</p>
-                <a href={waLink(String(p.title ?? ""))} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block rounded-full border border-primary px-5 py-2 text-sm font-semibold text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">Learn More</a>
+                <a href={waLink(String(p.title ?? ""))} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block rounded-full border border-primary px-5 py-2 text-sm font-semibold text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">{h.programmeButton}</a>
               </article>
             );
           })}
         </div>
         <div className="mt-12 text-center">
-          <Link to="/programs" className="font-display text-sm font-bold tracking-wider text-primary underline decoration-gold decoration-2 underline-offset-8 hover:text-gold">View all programmes</Link>
+          <Link to="/programs" className="font-display text-sm font-bold tracking-wider text-primary underline decoration-gold decoration-2 underline-offset-8 hover:text-gold">{h.programmesLink}</Link>
         </div>
       </section>
 
       {/* Resources / blog */}
       <section className="bg-secondary islamic-pattern py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionTitle eyebrow="NEWS & ANNOUNCEMENTS" title={h.newsTitle} />
+          <SectionTitle eyebrow={h.newsEyebrow} title={h.newsTitle} />
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {posts.slice(0, 3).map((p) => (
               <article key={p.title} className="rounded-2xl border border-border bg-card p-7">
@@ -147,7 +147,7 @@ function Index() {
             ))}
           </div>
           <div className="mt-10 text-center">
-            <Link to="/news" className="font-display text-sm font-bold tracking-wider text-primary underline decoration-gold decoration-2 underline-offset-8 hover:text-gold">View All News</Link>
+            <Link to="/news" className="font-display text-sm font-bold tracking-wider text-primary underline decoration-gold decoration-2 underline-offset-8 hover:text-gold">{h.newsLink}</Link>
           </div>
         </div>
       </section>
@@ -158,11 +158,11 @@ function Index() {
           <img src={h.heroImage} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-25" />
           <div className="relative grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
             <div>
-              <p className="font-display text-xs tracking-[0.35em] text-gold">SUPPORT OUR WORK</p>
+              <p className="font-display text-xs tracking-[0.35em] uppercase text-gold">{h.supportEyebrow}</p>
               <h2 className="mt-3 font-display text-3xl font-bold text-primary-foreground md:text-4xl">{h.supportTitle}</h2>
               <p className="mt-4 max-w-2xl font-serif text-lg text-primary-foreground/80">{h.supportText}</p>
             </div>
-            <Link to="/donate" className="justify-self-start rounded-full bg-gold-gradient px-7 py-3 font-display text-sm font-bold tracking-wider text-accent-foreground shadow-elegant">Donate Now</Link>
+            <Link to="/donate" className="justify-self-start rounded-full bg-gold-gradient px-7 py-3 font-display text-sm font-bold tracking-wider text-accent-foreground shadow-elegant">{h.supportButton}</Link>
           </div>
         </div>
       </section>
@@ -172,7 +172,7 @@ function Index() {
         <MessageCircle className="mx-auto h-10 w-10 text-gold" />
         <h2 className="mt-4 font-display text-3xl font-bold text-primary">{h.contactTitle}</h2>
         <p className="mx-auto mt-3 max-w-xl text-muted-foreground">{h.contactText}</p>
-        <Link to="/contact" className="mt-8 inline-block rounded-full bg-primary px-7 py-3 font-display text-sm font-bold tracking-wider text-primary-foreground hover:bg-primary/90">Contact Us</Link>
+        <Link to="/contact" className="mt-8 inline-block rounded-full bg-primary px-7 py-3 font-display text-sm font-bold tracking-wider text-primary-foreground hover:bg-primary/90">{h.contactButton}</Link>
       </section>
     </>
   );

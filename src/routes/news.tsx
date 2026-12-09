@@ -12,7 +12,7 @@ function Page() {
   const c = useContent("news");
   return (
     <>
-      <PageHero eyebrow="News and Announcements" title="Latest Updates" text={c.intro} />
+      <PageHero eyebrow={c.eyebrow} title={c.pageTitle} text={c.intro} />
       <section className="mx-auto grid max-w-6xl gap-6 px-6 py-20 md:grid-cols-3">
         {c.posts.map((p, i) => (
           <article key={i} className="rounded-2xl border border-border bg-card p-7">

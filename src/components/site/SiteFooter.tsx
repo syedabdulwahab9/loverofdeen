@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { navLinks } from "./data";
-import { useContent } from "@/lib/content";
+import { useContent, useNavLinks } from "@/lib/content";
 import { emailLink, messages, whatsappLink } from "@/lib/messages";
 
 export function SiteFooter() {
   const s = useContent("settings");
+  const navLinks = useNavLinks();
   return (
     <footer className="relative bg-emerald-deep text-primary-foreground islamic-pattern">
       <div className="h-1 bg-gold-gradient" />
@@ -16,7 +16,7 @@ export function SiteFooter() {
           <p className="mt-3 font-display text-xs uppercase tracking-widest text-gold-light">{s.tagline}</p>
         </div>
         <div>
-          <p className="font-display font-semibold text-gold">Quick Links</p>
+          <p className="font-display font-semibold text-gold">{s.footerLinksTitle}</p>
           <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
             {navLinks.map((l) => (
               <li key={l.to}><Link to={l.to} className="text-primary-foreground/80 hover:text-gold">{l.label}</Link></li>
@@ -24,16 +24,16 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <p className="font-display font-semibold text-gold">Get in Touch</p>
+          <p className="font-display font-semibold text-gold">{s.footerContactTitle}</p>
           <ul className="mt-4 space-y-2 text-sm text-primary-foreground/80">
-            <li className="break-words [overflow-wrap:anywhere]">Email: <a href={emailLink(s.email)} className="hover:text-gold">{s.email}</a></li>
-            <li>Phone / WhatsApp: <a href={whatsappLink(s.whatsapp, messages.general())} target="_blank" rel="noopener noreferrer" className="hover:text-gold">{s.phone}</a></li>
+            <li className="break-words [overflow-wrap:anywhere]">{s.footerEmailLabel}: <a href={emailLink(s.email)} className="hover:text-gold">{s.email}</a></li>
+            <li>{s.footerPhoneLabel}: <a href={whatsappLink(s.whatsapp, messages.general())} target="_blank" rel="noopener noreferrer" className="hover:text-gold">{s.phone}</a></li>
             <li>{s.social}</li>
           </ul>
         </div>
       </div>
       <div className="border-t border-gold/20 py-5 text-center text-xs text-primary-foreground/60">
-        © {new Date().getFullYear()} {s.siteName} {s.subtitle} · <Link to="/admin" className="hover:text-gold">Admin</Link>
+        © {new Date().getFullYear()} {s.siteName} {s.subtitle} · <Link to="/admin" className="hover:text-gold">{s.footerAdminLink}</Link>
       </div>
     </footer>
   );

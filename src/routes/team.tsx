@@ -12,7 +12,7 @@ function Page() {
   const c = useContent("team");
   return (
     <>
-      <PageHero eyebrow="Our Team" title="Team and Leadership" text={c.intro} />
+      <PageHero eyebrow={c.eyebrow} title={c.pageTitle} text={c.intro} />
       <section className="mx-auto grid max-w-6xl gap-6 px-6 py-20 sm:grid-cols-2 lg:grid-cols-4">
         {c.members.map((m, i) => (
           <article key={i} className={`${cardClass} text-center`}>

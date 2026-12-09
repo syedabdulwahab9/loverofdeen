@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { defaults, type Content, type ContentKey } from "@/components/site/data";
+import { defaults, navLinks, type Content, type ContentKey } from "@/components/site/data";
 
 export const contentQuery = queryOptions({
   queryKey: ["site_content"],
@@ -22,4 +22,10 @@ export function useContent<K extends ContentKey>(key: K): Content[K] {
   const saved = data?.[key];
   if (saved && typeof saved === "object") return { ...defaults[key], ...(saved as object) } as Content[K];
   return defaults[key];
+}
+
+/** The site's pages with their menu names, which the owner can rename in the admin panel. */
+export function useNavLinks() {
+  const menu = { ...defaults.settings.menu, ...useContent("settings").menu };
+  return navLinks.map((l) => ({ to: l.to, label: menu[l.key] || defaults.settings.menu[l.key] }));
 }

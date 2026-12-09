@@ -1,6 +1,6 @@
 /** Helpers for the admin content editor: field kinds, labels and blank list items. */
 
-const IMAGE_KEYS = new Set(["logo", "heroImage", "image", "photo"]);
+const IMAGE_KEYS = new Set(["logo", "headerLogo", "heroImage", "image", "photo"]);
 const LONG_KEYS = new Set(["text", "intro", "bio", "summary", "description", "heroText", "welcomeText", "supportText", "contactText", "footerText", "boxText", "mission", "vision"]);
 
 export type FieldKind = "image" | "long" | "short";

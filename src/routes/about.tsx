@@ -12,10 +12,10 @@ function Page() {
   const c = useContent("about");
   return (
     <>
-      <PageHero eyebrow="About Us" title={c.title} text={c.intro} />
+      <PageHero eyebrow={c.eyebrow} title={c.title} text={c.intro} />
       <section className="mx-auto max-w-4xl space-y-6 px-6 py-20 font-serif text-xl leading-relaxed text-foreground/85">
         {c.paragraphs.map((p, i) => <p key={i}>{p.text}</p>)}
-        <Link to="/mission" className="inline-block font-display text-sm font-bold tracking-wider text-primary underline decoration-gold decoration-2 underline-offset-8">Our vision & mission →</Link>
+        <Link to="/mission" className="inline-block font-display text-sm font-bold tracking-wider text-primary underline decoration-gold decoration-2 underline-offset-8">{c.linkText}</Link>
       </section>
     </>
   );

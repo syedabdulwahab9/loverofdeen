@@ -41,13 +41,13 @@ function Page() {
 
   return (
     <>
-      <PageHero eyebrow="Donations and Support" title="Support Our Work" text={c.intro} />
+      <PageHero eyebrow={c.eyebrow} title={c.pageTitle} text={c.intro} />
 
       <section className="mx-auto max-w-4xl px-6 py-16">
         <div className="grid gap-6 sm:grid-cols-3">{c.needs.map((n, i) => (<div key={i} className={`${cardClass} text-center`}><p className="font-display font-bold text-primary">{n.text}</p></div>))}</div>
 
         <div className="mt-14">
-          <SectionTitle eyebrow="Choose an amount" title="Give What You Can" />
+          <SectionTitle eyebrow={c.amountEyebrow} title={c.amountTitle} />
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {c.amounts.map((a, i) => {
               const on = amt === String(a).replace(/\D/g, "");
@@ -60,20 +60,20 @@ function Page() {
           </div>
           <div className="mx-auto mt-5 flex max-w-sm items-center gap-3 rounded-2xl border border-border bg-card p-3">
             <span className="pl-2 font-display text-lg font-bold text-primary">₹</span>
-            <input value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))} inputMode="numeric" placeholder="Your own amount" aria-label="Your own amount" className="min-w-0 flex-1 bg-transparent py-1 text-lg font-semibold text-foreground outline-none placeholder:text-muted-foreground/70" />
-            {amt && <button type="button" onClick={() => setAmount("")} className="pr-2 text-xs font-semibold text-muted-foreground hover:text-destructive">Clear</button>}
+            <input value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))} inputMode="numeric" placeholder={c.ownAmountPlaceholder} aria-label={c.ownAmountPlaceholder} className="min-w-0 flex-1 bg-transparent py-1 text-lg font-semibold text-foreground outline-none placeholder:text-muted-foreground/70" />
+            {amt && <button type="button" onClick={() => setAmount("")} className="pr-2 text-xs font-semibold text-muted-foreground hover:text-destructive">{c.clearButton}</button>}
           </div>
           <div className="mt-5 flex justify-center">
             <button type="button" onClick={() => setMonthly(!monthly)} className={`inline-flex items-center gap-2 rounded-full border-2 px-5 py-2.5 text-sm font-semibold transition ${monthly ? "border-gold bg-primary text-primary-foreground" : "border-border bg-card text-primary hover:border-gold"}`}>
               <span className={`flex h-4 w-4 items-center justify-center rounded-full border-2 ${monthly ? "border-gold bg-gold" : "border-muted-foreground/50"}`}>{monthly && <span className="h-1.5 w-1.5 rounded-full bg-primary" />}</span>
-              Give this every month
+              {c.monthlyButton}
             </button>
           </div>
           <p className="mx-auto mt-4 max-w-md text-center font-serif text-sm text-muted-foreground">{c.monthlyNote}</p>
         </div>
 
         <div className="mt-14">
-          <SectionTitle eyebrow="Your impact" title="What Your Donation Does" />
+          <SectionTitle eyebrow={c.impactEyebrow} title={c.impactTitle} />
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
             {c.causes.map((n, i) => (
               <div key={i} className="flex items-start gap-4 rounded-2xl border border-border bg-card p-6 shadow-elegant">
@@ -92,41 +92,41 @@ function Page() {
             {num && (
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-xs uppercase tracking-wider text-muted-foreground">UPI number (GPay / PhonePe / Paytm)</p>
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground">{c.upiNumberLabel}</p>
                   <p className="font-display text-xl font-bold text-primary">{num}</p>
                 </div>
-                <button type="button" onClick={() => copy(num)} className="shrink-0 rounded-full border border-gold px-4 py-2 text-sm font-semibold text-primary">Copy</button>
+                <button type="button" onClick={() => copy(num)} className="shrink-0 rounded-full border border-gold px-4 py-2 text-sm font-semibold text-primary">{c.copyButton}</button>
               </div>
             )}
             {vpa && (
               <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
-                <div className="min-w-0"><p className="text-xs uppercase tracking-wider text-muted-foreground">UPI ID</p><p className="truncate font-display text-lg font-bold text-primary">{vpa}</p></div>
-                <button type="button" onClick={() => copy(vpa)} className="shrink-0 rounded-full border border-gold px-4 py-2 text-sm font-semibold text-primary">Copy</button>
+                <div className="min-w-0"><p className="text-xs uppercase tracking-wider text-muted-foreground">{c.upiIdLabel}</p><p className="truncate font-display text-lg font-bold text-primary">{vpa}</p></div>
+                <button type="button" onClick={() => copy(vpa)} className="shrink-0 rounded-full border border-gold px-4 py-2 text-sm font-semibold text-primary">{c.copyButton}</button>
               </div>
             )}
-            {c.payeeName && <p className="text-sm text-muted-foreground">Name: {c.payeeName}</p>}
-            {amt && <p className="border-t border-border pt-3 text-sm text-muted-foreground">Amount to enter in your UPI app: <span className="font-semibold text-primary">₹{shown}</span>{monthly ? " — every month" : ""}</p>}
+            {c.payeeName && <p className="text-sm text-muted-foreground">{c.nameLabel}: {c.payeeName}</p>}
+            {amt && <p className="border-t border-border pt-3 text-sm text-muted-foreground">{c.amountNote} <span className="font-semibold text-primary">₹{shown}</span>{monthly ? ` — ${c.everyMonthNote}` : ""}</p>}
           </div>
 
           {bank && (
             <div className="mx-auto mt-6 max-w-md rounded-2xl border border-gold/40 bg-card/95 p-6 text-left">
-              <p className="font-display text-sm font-bold uppercase tracking-wider text-primary">Bank transfer</p>
+              <p className="font-display text-sm font-bold uppercase tracking-wider text-primary">{c.bankTitle}</p>
               <div className="mt-3 space-y-2 text-sm">
-                {c.bankName && <div className="flex justify-between gap-3"><span className="text-muted-foreground">Account name</span><span className="font-semibold text-primary">{c.bankName}</span></div>}
-                <div className="flex items-center justify-between gap-3"><span className="text-muted-foreground">Account number</span><button type="button" onClick={() => copy(bank)} className="font-semibold text-primary hover:underline">{bank} · Copy</button></div>
-                {c.bankIfsc && <div className="flex items-center justify-between gap-3"><span className="text-muted-foreground">IFSC</span><button type="button" onClick={() => copy(c.bankIfsc)} className="font-semibold text-primary hover:underline">{c.bankIfsc} · Copy</button></div>}
-                {c.bankBranch && <div className="flex justify-between gap-3"><span className="text-muted-foreground">Branch</span><span className="font-semibold text-primary">{c.bankBranch}</span></div>}
+                {c.bankName && <div className="flex justify-between gap-3"><span className="text-muted-foreground">{c.bankNameLabel}</span><span className="font-semibold text-primary">{c.bankName}</span></div>}
+                <div className="flex items-center justify-between gap-3"><span className="text-muted-foreground">{c.bankAccountLabel}</span><button type="button" onClick={() => copy(bank)} className="font-semibold text-primary hover:underline">{bank} · {c.copyButton}</button></div>
+                {c.bankIfsc && <div className="flex items-center justify-between gap-3"><span className="text-muted-foreground">{c.bankIfscLabel}</span><button type="button" onClick={() => copy(c.bankIfsc)} className="font-semibold text-primary hover:underline">{c.bankIfsc} · {c.copyButton}</button></div>}
+                {c.bankBranch && <div className="flex justify-between gap-3"><span className="text-muted-foreground">{c.bankBranchLabel}</span><span className="font-semibold text-primary">{c.bankBranch}</span></div>}
               </div>
             </div>
           )}
 
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            {upi && <a href={upi} className="rounded-full bg-gold-gradient px-8 py-3 font-display text-sm font-bold text-accent-foreground">Pay with UPI app</a>}
-            <a href={whatsappLink(wa, waMsg)} target="_blank" rel="noopener noreferrer" className="rounded-full border-2 border-gold px-8 py-3 font-display text-sm font-bold text-gold">I have donated — tell us on WhatsApp</a>
-            <a href={whatsappLink(wa, waMonthly)} target="_blank" rel="noopener noreferrer" className="rounded-full border-2 border-gold/60 px-8 py-3 font-display text-sm font-bold text-gold/90">Set up a monthly donation</a>
+            {upi && <a href={upi} className="rounded-full bg-gold-gradient px-8 py-3 font-display text-sm font-bold text-accent-foreground">{c.payButton}</a>}
+            <a href={whatsappLink(wa, waMsg)} target="_blank" rel="noopener noreferrer" className="rounded-full border-2 border-gold px-8 py-3 font-display text-sm font-bold text-gold">{c.donatedButton}</a>
+            <a href={whatsappLink(wa, waMonthly)} target="_blank" rel="noopener noreferrer" className="rounded-full border-2 border-gold/60 px-8 py-3 font-display text-sm font-bold text-gold/90">{c.monthlySetupButton}</a>
           </div>
           <div className="mt-5 flex justify-center">
-            <button type="button" onClick={() => void share()} className="text-sm font-semibold text-primary-foreground/80 underline-offset-4 hover:text-gold hover:underline">Share this page with family &amp; friends</button>
+            <button type="button" onClick={() => void share()} className="text-sm font-semibold text-primary-foreground/80 underline-offset-4 hover:text-gold hover:underline">{c.shareButton}</button>
           </div>
         </div>
 

@@ -12,9 +12,9 @@ function Page() {
   const c = useContent("activities");
   return (
     <>
-      <PageHero eyebrow="Activities and Achievements" title="Five Years of Service" text={c.intro} />
+      <PageHero eyebrow={c.eyebrow} title={c.pageTitle} text={c.intro} />
       <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 md:pt-20">
-        <SectionTitle eyebrow="ACHIEVEMENTS" title={c.achievementsTitle} />
+        <SectionTitle eyebrow={c.achievementsEyebrow} title={c.achievementsTitle} />
         <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
           {c.achievements.map((a, i) => (
             <div key={i} className="rounded-2xl border border-gold/50 bg-card p-5 text-center shadow-elegant sm:p-7">
@@ -26,7 +26,7 @@ function Page() {
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
-        <SectionTitle eyebrow="ACTIVITIES" title={c.activitiesTitle} />
+        <SectionTitle eyebrow={c.activitiesEyebrow} title={c.activitiesTitle} />
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {c.items.map((a, i) => (
             <article key={i} className={cardClass}>

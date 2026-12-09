@@ -17,27 +17,22 @@ function Page() {
   const hello = whatsappLink(s.whatsapp, messages.general());
   const courses = whatsappLink(s.whatsapp, messages.courseList());
   const details = [
-    { label: "WhatsApp", value: s.phone, action: "Chat", href: hello, icon: MessageCircle, ext: true },
-    { label: "Telephone", value: s.phone, action: "Call", href: `tel:${tel}`, icon: Phone, ext: false },
-    { label: "SMS", value: s.phone, action: "Message", href: `sms:${tel}`, icon: MessageSquare, ext: false },
-    { label: "Email", value: s.email, action: "Write", href: emailLink(s.email), icon: Mail, ext: false },
-    { label: "Social media", value: s.social, action: "", href: "", icon: Globe, ext: false },
-  ];
-  const steps = [
-    "Choose WhatsApp or email from the contact details.",
-    "A ready-written enquiry opens. Add your name and any details you wish to include.",
-    "Send it, and our team will reply to you, in shā’ Allāh.",
+    { label: c.whatsappLabel, value: s.phone, action: c.whatsappButton, href: hello, icon: MessageCircle, ext: true },
+    { label: c.phoneLabel, value: s.phone, action: c.phoneButton, href: `tel:${tel}`, icon: Phone, ext: false },
+    { label: c.smsLabel, value: s.phone, action: c.smsButton, href: `sms:${tel}`, icon: MessageSquare, ext: false },
+    { label: c.emailLabel, value: s.email, action: c.emailButton, href: emailLink(s.email), icon: Mail, ext: false },
+    { label: c.socialLabel, value: s.social, action: "", href: "", icon: Globe, ext: false },
   ];
   return (
     <>
-      <PageHero eyebrow="Contact Us" title="Get in Touch" text={c.intro} />
+      <PageHero eyebrow={c.eyebrow} title={c.pageTitle} text={c.intro} />
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20">
-        <SectionTitle eyebrow="We are here to help" title="Contact Lover of Deen" />
+        <SectionTitle eyebrow={c.sectionEyebrow} title={c.sectionTitle} />
         <div className="mt-10 grid gap-6 lg:grid-cols-5 lg:gap-8">
           <div className="min-w-0 rounded-2xl border border-border border-t-4 border-t-gold bg-card shadow-elegant lg:col-span-3">
             <div className="border-b border-border px-5 py-5 sm:px-7">
-              <h3 className="font-display text-lg font-bold text-primary">Contact Details</h3>
-              <p className="mt-1 text-sm text-muted-foreground">Reach the institution directly through any of the following.</p>
+              <h3 className="font-display text-lg font-bold text-primary">{c.detailsTitle}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{c.detailsText}</p>
             </div>
             <ul className="divide-y divide-border">
               {details.map((d) => {
@@ -72,19 +67,19 @@ function Page() {
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-foreground/10 text-gold">
                 <BookOpen className="h-5 w-5" />
               </span>
-              <h3 className="mt-4 font-display text-lg font-bold text-primary-foreground">Courses and Admissions</h3>
-              <p className="mt-2 text-sm leading-relaxed text-primary-foreground/80">Ask for the current list of courses with their schedules, fees and the admission procedure.</p>
+              <h3 className="mt-4 font-display text-lg font-bold text-primary-foreground">{c.coursesTitle}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-primary-foreground/80">{c.coursesText}</p>
               <a href={courses} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold-gradient px-6 py-2.5 font-display text-sm font-bold tracking-wider text-accent-foreground">
-                <MessageCircle className="h-4 w-4" /> Enquire about courses
+                <MessageCircle className="h-4 w-4" /> {c.coursesButton}
               </a>
             </div>
             <div className="rounded-2xl border border-border bg-card p-6 shadow-elegant sm:p-7">
-              <h3 className="font-display text-lg font-bold text-primary">How to Enquire</h3>
+              <h3 className="font-display text-lg font-bold text-primary">{c.stepsTitle}</h3>
               <ol className="mt-4 space-y-4">
-                {steps.map((t, i) => (
+                {c.steps.map((t, i) => (
                   <li key={i} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
                     <span className="flex h-7 w-7 items-center justify-center rounded-full border border-gold font-sans text-sm font-bold text-primary">{i + 1}</span>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{t}</p>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{t.text}</p>
                   </li>
                 ))}
               </ol>

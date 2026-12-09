@@ -4,6 +4,7 @@ import { useContent } from "@/lib/content";
 
 export function PageHero({ eyebrow, title, text }: { eyebrow: string; title: string; text: string }) {
   const home = useContent("home");
+  const settings = useContent("settings");
   const router = useRouter();
   const goBack = () => {
     if (typeof window !== "undefined" && window.history.length > 1) router.history.back();
@@ -17,10 +18,10 @@ export function PageHero({ eyebrow, title, text }: { eyebrow: string; title: str
         <button
           type="button"
           onClick={goBack}
-          aria-label="Go back"
+          aria-label={settings.backButton}
           className="mb-8 inline-flex items-center gap-2 rounded-full border border-gold/50 bg-primary-foreground/5 px-3.5 py-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-gold backdrop-blur-sm transition-all duration-300 hover:-translate-x-0.5 hover:border-gold hover:bg-gold/15"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back
+          <ArrowLeft className="h-3.5 w-3.5" /> {settings.backButton}
         </button>
         <p className="font-display text-xs uppercase tracking-[0.35em] text-gold">{eyebrow}</p>
         <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold text-primary-foreground md:text-5xl">{title}</h1>

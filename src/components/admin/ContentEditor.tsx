@@ -34,11 +34,18 @@ export function ContentEditor({ value, template, onChange, name }: Props) {
   if (value && typeof value === "object") {
     const obj = value as Record<string, Json>;
     const tpl = (template && typeof template === "object" ? template : {}) as Record<string, Json>;
-    return (
+    const fields = (
       <div className="grid gap-5">
         {Object.entries(obj).map(([k, v]) => (
           <ContentEditor key={k} name={k} value={v} template={tpl[k] ?? v} onChange={(nv) => onChange({ ...obj, [k]: nv })} />
         ))}
+      </div>
+    );
+    if (!name) return fields;
+    return (
+      <div className="rounded-xl border border-border bg-background/60 p-4">
+        <h4 className="mb-4 font-display text-sm font-bold tracking-wide text-primary">{humanize(name)}</h4>
+        {fields}
       </div>
     );
   }
