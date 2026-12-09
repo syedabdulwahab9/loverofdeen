@@ -3,21 +3,34 @@ import { SectionTitle } from "@/components/site/PageHero";
 import { useContent } from "@/lib/content";
 import { BookOpen, HeartHandshake, MessageCircle, Moon, Star } from "lucide-react";
 import { messages, whatsappLink } from "@/lib/messages";
+import { LOGO_IMAGE, SHARE_IMAGE, SITE_NAME, SITE_SHORT_NAME, absoluteUrl, shareImageMeta } from "@/lib/site";
+import { defaults } from "@/components/site/data";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Lover of Deen Institution Online — Learn, Grow and Strengthen Your Deen" },
-      { name: "description", content: "Islamic learning made accessible: Tajweed, Qur’an with translation, Namaz training, Nikah course and workshops." },
-      { property: "og:title", content: "Lover of Deen Institution Online" },
-      { property: "og:description", content: "Learn, grow and strengthen your Deen with our online Islamic programmes." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/" }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "EducationalOrganization", name: "Lover of Deen Institution Online", description: "Online Islamic learning: Tajweed, Qur’an with translation, Namaz training, Nikah course and workshops." }) }],
-  }),
+  head: () => {
+    const description = "Online Islamic learning made accessible: Tajweed, Qur’an with translation, Namaz training, Nikah course and workshops.";
+    const home = absoluteUrl("/");
+    return {
+      meta: [
+        { title: `${SITE_NAME} — Learn, Grow and Strengthen Your Deen` },
+        { name: "description", content: description },
+        { property: "og:title", content: SITE_NAME },
+        { property: "og:description", content: "Learn, grow and strengthen your Deen with our online Islamic programmes." },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: home },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: SITE_NAME },
+        { name: "twitter:description", content: description },
+        ...shareImageMeta(),
+      ],
+      links: [{ rel: "canonical", href: home }],
+      scripts: [
+        // WebSite tells Google which name to show for the site in search results instead of the address.
+        { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, alternateName: [SITE_SHORT_NAME, "Lover of Deen Institution"], url: home }) },
+        { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "EducationalOrganization", name: SITE_NAME, alternateName: SITE_SHORT_NAME, url: home, logo: absoluteUrl(LOGO_IMAGE), image: absoluteUrl(SHARE_IMAGE), description, email: defaults.settings.email, telephone: defaults.settings.phone, slogan: defaults.settings.tagline }) },
+      ],
+    };
+  },
   component: Index,
 });
 
@@ -69,7 +82,7 @@ function Index() {
         <div className="relative mx-auto">
           <div className="absolute -inset-4 rounded-t-full border-2 border-gold/60" />
           <div className="overflow-hidden rounded-t-full border-4 border-gold bg-card p-8 shadow-elegant">
-            <img src={settings.logo} alt="Lover of Deen Institution Online emblem" loading="lazy" className="w-72" />
+            <img src={settings.logo} alt="Lover of Deen Institution Online logo" loading="lazy" decoding="async" className="w-72" />
           </div>
         </div>
         <div>

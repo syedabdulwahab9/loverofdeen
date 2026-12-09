@@ -15,7 +15,7 @@ export const navLinks = [
 /** Default content for every editable section. The admin panel overrides any of it. */
 export const defaults = {
   settings: {
-    logo: "/images/lover-of-deen-logo.png",
+    logo: "/images/lover-of-deen-logo-640.png",
     siteName: "Lover of Deen",
     subtitle: "Institution Online",
     tagline: "Knowledge | Character | A Brighter Tomorrow",
@@ -26,7 +26,7 @@ export const defaults = {
     social: "Instagram · Facebook · YouTube",
   },
   home: {
-    heroImage: "/images/mosque-arches.png",
+    heroImage: "/images/mosque-arches.jpg",
     bismillah: "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
     eyebrow: "Knowledge · Character · A Brighter Tomorrow",
     heroTitle: "Learn, Grow and Strengthen Your Deen",

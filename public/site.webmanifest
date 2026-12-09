@@ -1,0 +1,13 @@
+{
+  "name": "Lover of Deen Institution Online",
+  "short_name": "Lover of Deen",
+  "description": "Online Islamic learning: Tajweed, Qur'an with translation, Namaz training, Nikah course and workshops.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#faf6ec",
+  "theme_color": "#0b3d2e",
+  "icons": [
+    { "src": "/favicon.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
