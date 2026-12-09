@@ -15,3 +15,4 @@
 - [x] Courses and Activities pages put back to their earlier layout (owner rejected the labelled-rows version)
 - [x] Contact page restructured (contact details, course enquiries, how to enquire)
 - [x] Every heading, label, button and menu name on the public pages is editable in the admin panel (not re-tested signed in; ready-written WhatsApp/email messages and Google titles stay in code)
+- [x] Team members can have social media accounts, and extra menu entries (name + pasted link) can be added, both from the admin panel (not re-tested signed in)

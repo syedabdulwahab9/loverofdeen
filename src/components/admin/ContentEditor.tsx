@@ -55,7 +55,7 @@ export function ContentEditor({ value, template, onChange, name }: Props) {
 function itemTitle(item: Json, i: number): string {
   if (item && typeof item === "object") {
     const o = item as Record<string, Json>;
-    for (const k of ["title", "name", "number", "caption", "text"]) {
+    for (const k of ["title", "name", "label", "number", "caption", "text"]) {
       const v = o[k];
       if (typeof v === "string" && v.trim()) return v.length > 60 ? `${v.slice(0, 60)}…` : v;
     }

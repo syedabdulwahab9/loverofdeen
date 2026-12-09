@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { useContent, useNavLinks } from "@/lib/content";
+import { isExternal, safeLink } from "@/lib/links";
 
 
 const TOGGLE_ID = "site-menu-toggle";
@@ -13,6 +14,7 @@ export function SiteHeader() {
   const s = useContent("settings");
   // The slide-in menu leaves out Donate: the owner asked for it to be removed from this menu.
   const menuLinks = useNavLinks().filter((l) => l.to !== "/donate");
+  const extraLinks = (s.extraMenuLinks ?? []).map((l) => ({ label: l.label?.trim(), href: safeLink(l.link) })).filter((l) => l.label && l.href);
   const toggle = useRef<HTMLInputElement>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const close = () => { if (toggle.current) toggle.current.checked = false; };
@@ -70,6 +72,17 @@ export function SiteHeader() {
             >
               {l.label}
             </Link>
+          ))}
+          {extraLinks.map((l, i) => (
+            <a
+              key={i}
+              href={l.href}
+              onClick={close}
+              {...(isExternal(l.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="touch-manipulation border-b border-gold/30 py-3.5 font-display text-[15px] font-semibold leading-snug tracking-wide text-primary transition-colors hover:text-gold sm:py-4 sm:text-base"
+            >
+              {l.label}
+            </a>
           ))}
         </div>
       </nav>

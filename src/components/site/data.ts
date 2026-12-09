@@ -42,6 +42,8 @@ export const defaults = {
       contact: "Contact Us",
       donate: "Donations and Support",
     },
+    // Extra entries shown at the end of the slide-in menu. An entry appears once it has both a name and a link.
+    extraMenuLinks: [{ label: "", link: "" }],
     footerLinksTitle: "Quick Links",
     footerContactTitle: "Get in Touch",
     footerEmailLabel: "Email",
@@ -179,10 +181,11 @@ export const defaults = {
     pageTitle: "Team and Leadership",
     intro: "Dedicated teachers and scholars serving the Deen.",
     members: [
-      { name: "[Name to be confirmed]", role: "Founder", bio: "", photo: "" },
-      { name: "[Name to be confirmed]", role: "Head Teacher", bio: "", photo: "" },
-      { name: "[Name to be confirmed]", role: "Tajweed Instructor", bio: "", photo: "" },
-      { name: "[Name to be confirmed]", role: "Programme Coordinator", bio: "", photo: "" },
+      // A social account appears on the page once it has a link. Keep one entry on the first member: the admin panel copies its shape for "Add".
+      { name: "[Name to be confirmed]", role: "Founder", bio: "", photo: "", socials: [{ name: "Instagram", link: "" }] },
+      { name: "[Name to be confirmed]", role: "Head Teacher", bio: "", photo: "", socials: [] as { name: string; link: string }[] },
+      { name: "[Name to be confirmed]", role: "Tajweed Instructor", bio: "", photo: "", socials: [] as { name: string; link: string }[] },
+      { name: "[Name to be confirmed]", role: "Programme Coordinator", bio: "", photo: "", socials: [] as { name: string; link: string }[] },
     ],
   },
   gallery: {
