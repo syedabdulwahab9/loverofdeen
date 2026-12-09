@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, SectionTitle } from "@/components/site/PageHero";
+import { Facts } from "@/components/site/Facts";
 import { useContent } from "@/lib/content";
 import { pageHead } from "@/lib/head";
 import { messages, whatsappLink } from "@/lib/messages";
@@ -20,12 +21,20 @@ function Page() {
         {c.groups.map((g, gi) => (
           <section key={gi}>
             <SectionTitle eyebrow="Programmes" title={g.name} />
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
               {g.items.map((p, i) => (
-                <article key={i} className="flex flex-col rounded-t-[3rem] rounded-b-xl border border-border bg-card p-6 pt-10 shadow-elegant">
+                <article key={i} className="flex min-w-0 flex-col rounded-2xl border border-border border-t-4 border-t-gold bg-card p-6 shadow-elegant sm:p-7">
                   <h3 className="font-display text-lg font-bold text-primary">{p.title}</h3>
-                  <p className="mt-3 flex-1 text-sm text-muted-foreground">{p.summary}</p>
-                  <dl className="mt-4 space-y-1 text-xs"><div><dt className="inline font-semibold text-gold">For: </dt><dd className="inline text-foreground/80">{p.audience}</dd></div><div><dt className="inline font-semibold text-gold">Format: </dt><dd className="inline text-foreground/80">{p.format}</dd></div>{p.fee ? <div><dt className="inline font-semibold text-gold">Fee: </dt><dd className="inline font-semibold text-primary">{p.fee}</dd></div> : null}</dl>
+                  <div className="mt-4 flex-1">
+                    <Facts rows={[
+                      { label: "Purpose", value: p.summary },
+                      { label: "Duration", value: p.duration },
+                      { label: "Mode", value: p.mode },
+                      { label: "For", value: p.audience },
+                      { label: "Participation", value: p.participation },
+                      { label: "Fee", value: p.fee },
+                    ]} />
+                  </div>
                   <a href={wa(p.title)} target="_blank" rel="noopener noreferrer" className="mt-5 rounded-full bg-primary py-2 text-center text-sm font-semibold text-primary-foreground hover:bg-primary/90">Enquire on WhatsApp</a>
                 </article>
               ))}
