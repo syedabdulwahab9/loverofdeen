@@ -154,7 +154,7 @@ function Index() {
 
       {/* Support */}
       <section className="mx-auto max-w-7xl px-6 py-24">
-        <div className="islamic-pattern-bold relative overflow-hidden rounded-3xl border-2 border-gold bg-secondary p-8 shadow-elegant sm:p-10 md:p-16">
+        <div className="relative overflow-hidden rounded-3xl border border-gold/60 bg-secondary p-8 shadow-elegant sm:p-10 md:p-16">
           <div className="absolute inset-x-0 top-0 h-1.5 bg-gold-gradient" />
           <div className="relative grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
             <div>
