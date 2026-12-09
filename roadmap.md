@@ -11,4 +11,4 @@
 - [ ] Owner's domain: needs the new build uploaded (folder dist/client) — waiting on the owner; admin sign-in and save not re-tested this turn
 - [x] Menu background: light cream with the Islamic pattern (replaces the photo)
 - [x] Formal ready-written WhatsApp and email messages, no emojis, on every contact link
-- [ ] sitemap.xml, Sitemap line in robots.txt and full addresses in SITE_URL (src/lib/site.ts): waiting for the owner's website address
+- [x] sitemap.xml, Sitemap line in robots.txt and full addresses for www.loverofdeeninstitution.org

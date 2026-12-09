@@ -4,7 +4,7 @@
  * while it is empty, links stay relative and the share image is left out.
  * The same address is written in public/sitemap.xml and public/robots.txt.
  */
-export const SITE_URL = "";
+export const SITE_URL = "https://www.loverofdeeninstitution.org";
 export const SITE_NAME = "Lover of Deen Institution Online";
 export const SITE_SHORT_NAME = "Lover of Deen";
 export const SHARE_IMAGE = "/images/lover-of-deen-share.jpg";
