@@ -18,3 +18,4 @@
 - [x] Team members can have social media accounts, and extra menu entries (name + pasted link) can be added, both from the admin panel (not re-tested signed in)
 - [x] Social accounts show with logos; admin section for colours, fonts and text size (admin form not re-tested signed in)
 - [x] Home page 'Support Our Work' box: bright Islamic-patterned background
+- [x] Full check: every page at 8 screen sizes on the finished site, sign-in page, admin editing form tests — no problems found
