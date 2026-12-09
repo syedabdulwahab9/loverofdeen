@@ -12,4 +12,4 @@
 - [x] Menu background: light cream with the Islamic pattern (replaces the photo)
 - [x] Formal ready-written WhatsApp and email messages, no emojis, on every contact link
 - [x] sitemap.xml, Sitemap line in robots.txt and full addresses for www.loverofdeeninstitution.org
-- [x] Courses and Activities pages: each programme set out with duration, purpose and participation, only where confirmed
+- [x] Courses and Activities pages put back to their earlier layout (owner rejected the labelled-rows version)

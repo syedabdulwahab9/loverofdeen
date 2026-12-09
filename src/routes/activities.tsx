@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, SectionTitle, cardClass } from "@/components/site/PageHero";
-import { Facts } from "@/components/site/Facts";
 import { useContent } from "@/lib/content";
 import { pageHead } from "@/lib/head";
 
@@ -28,29 +27,13 @@ function Page() {
       </section>
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
         <SectionTitle eyebrow="ACTIVITIES" title={c.activitiesTitle} />
-        <p className="mx-auto mt-5 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">{c.activitiesNote}</p>
-        <div className="mt-12 space-y-14">
-          {c.groups.map((g, gi) => (
-            <div key={gi}>
-              <h3 className="flex items-center gap-3 font-display text-xl font-bold text-primary">
-                <span className="h-2 w-2 shrink-0 rotate-45 bg-gold" />{g.name}
-              </h3>
-              <div className="mt-6 grid gap-6 md:grid-cols-2">
-                {g.items.map((a, i) => (
-                  <article key={i} className={`min-w-0 ${cardClass}`}>
-                    {a.image && <img src={a.image} alt={a.title} loading="lazy" className="mb-4 aspect-video w-full rounded-lg object-cover" />}
-                    <h4 className="font-display text-lg font-bold text-primary">{a.title}</h4>
-                    <div className="mt-4">
-                      <Facts rows={[
-                        { label: "Duration", value: a.duration },
-                        { label: "Purpose", value: a.purpose },
-                        { label: "Participation", value: a.participation },
-                      ]} />
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {c.items.map((a, i) => (
+            <article key={i} className={cardClass}>
+              {a.image && <img src={a.image} alt={a.title} loading="lazy" className="mb-4 aspect-video w-full rounded-lg object-cover" />}
+              <h2 className="font-display text-lg font-bold text-primary">{a.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{a.description}</p>
+            </article>
           ))}
         </div>
       </section>
