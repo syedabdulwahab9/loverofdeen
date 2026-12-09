@@ -13,3 +13,4 @@
 - [x] Formal ready-written WhatsApp and email messages, no emojis, on every contact link
 - [x] sitemap.xml, Sitemap line in robots.txt and full addresses for www.loverofdeeninstitution.org
 - [x] Courses and Activities pages put back to their earlier layout (owner rejected the labelled-rows version)
+- [ ] Make every remaining fixed text on the site editable in the admin panel
