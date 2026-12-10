@@ -3,7 +3,8 @@ import { MessageCircle, Phone, MessageSquare, Mail, BookOpen, Globe } from "luci
 import { PageHero, SectionTitle } from "@/components/site/PageHero";
 import { useContent } from "@/lib/content";
 import { pageHead } from "@/lib/head";
-import { emailLink, messages, whatsappLink } from "@/lib/messages";
+import { contactHref, contactOpensNewTab } from "@/lib/contact";
+import { messages, whatsappLink } from "@/lib/messages";
 
 export const Route = createFileRoute("/contact")({
   head: () => pageHead("Contact Us", "Get in touch about courses, support or questions.", "/contact"),
@@ -13,16 +14,14 @@ export const Route = createFileRoute("/contact")({
 function Page() {
   const c = useContent("contact");
   const s = useContent("settings");
-  const tel = String(s.phone ?? "").replace(/[^\d+]/g, "");
-  const hello = whatsappLink(s.whatsapp, messages.general());
   const courses = whatsappLink(s.whatsapp, messages.courseList());
-  const details = [
-    { label: c.whatsappLabel, value: s.phone, action: c.whatsappButton, href: hello, icon: MessageCircle, ext: true },
-    { label: c.phoneLabel, value: s.phone, action: c.phoneButton, href: `tel:${tel}`, icon: Phone, ext: false },
-    { label: c.smsLabel, value: s.phone, action: c.smsButton, href: `sms:${tel}`, icon: MessageSquare, ext: false },
-    { label: c.emailLabel, value: s.email, action: c.emailButton, href: emailLink(s.email), icon: Mail, ext: false },
-    { label: c.socialLabel, value: s.social, action: "", href: "", icon: Globe, ext: false },
-  ];
+  const icons: Record<string, typeof Globe> = { "WhatsApp chat": MessageCircle, "Phone call": Phone, SMS: MessageSquare, Email: Mail };
+  const details = c.details
+    .filter((d) => String(d.value ?? "").trim())
+    .map((d) => {
+      const href = d.button ? contactHref(d) : "";
+      return { label: d.label, value: d.value, action: d.button, href, icon: icons[d.opens] ?? Globe, ext: contactOpensNewTab(href) };
+    });
   return (
     <>
       <PageHero eyebrow={c.eyebrow} title={c.pageTitle} text={c.intro} />
@@ -35,10 +34,10 @@ function Page() {
               <p className="mt-1 text-sm text-muted-foreground">{c.detailsText}</p>
             </div>
             <ul className="divide-y divide-border">
-              {details.map((d) => {
+              {details.map((d, i) => {
                 const Icon = d.icon;
                 return (
-                  <li key={d.label} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 sm:px-7">
+                  <li key={i} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 sm:px-7">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-gold">
                       <Icon className="h-5 w-5" />
                     </span>

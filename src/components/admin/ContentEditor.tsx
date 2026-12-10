@@ -2,8 +2,7 @@ import { useState } from "react";
 import { ArrowDown, ArrowUp, ImagePlus, Loader2, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { blankLike, fieldKind, humanize } from "@/lib/admin-content";
-import { appearanceChoices } from "@/lib/appearance";
+import { blankLike, fieldChoices, fieldKind, humanize } from "@/lib/admin-content";
 
 type Json = unknown;
 type Props = { value: Json; template: Json; onChange: (v: Json) => void; name?: string | undefined };
@@ -30,7 +29,7 @@ export function ContentEditor({ value, template, onChange, name }: Props) {
       );
     }
     if (kind === "choice") {
-      const options = appearanceChoices[key] ?? [];
+      const options = fieldChoices[key] ?? [];
       return (
         <label className="block text-sm font-semibold text-foreground">
           {label}
