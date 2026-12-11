@@ -1,3 +1,11 @@
+# Lover of Deen Institution Online
+
+- Founder: Syed Basharath Ali
+- Head Developer: Syed Abdul Wahab, CEO of Sawaa Enterprises
+- Made with Sawaa Enterprises
+- Website: https://www.loverofdeeninstitution.org
+- Related site: https://www.raahehidayath.online
+
 # Islamic Institute Portal
 
 take this pdf exactly same to same website and logo should be same in navbar with same color hamburg and make it professional and stylish and look like an institute and the home interface should be very beautiful islamic background

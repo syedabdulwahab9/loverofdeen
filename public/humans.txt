@@ -1,0 +1,11 @@
+/* TEAM */
+Founder: Syed Basharath Ali
+Organisation: Lover of Deen Institution Online
+Site: https://www.loverofdeeninstitution.org
+
+Head Developer: Syed Abdul Wahab
+Role: CEO of Sawaa Enterprises
+
+/* SITE */
+Made with: Sawaa Enterprises
+Related site: https://www.raahehidayath.online

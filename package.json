@@ -98,5 +98,8 @@
     "typescript-eslint": "^8.73.0",
     "vite": "8.1.7",
     "vitest": "^4.1.12"
-  }
+  },
+  "author": "Syed Abdul Wahab, CEO of Sawaa Enterprises (Head Developer)",
+  "description": "Lover of Deen Institution Online. Founder: Syed Basharath Ali. Made with Sawaa Enterprises.",
+  "homepage": "https://www.loverofdeeninstitution.org"
 }

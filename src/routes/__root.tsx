@@ -18,6 +18,7 @@ import { SiteAppearance } from "@/components/site/SiteAppearance";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { DEVELOPER_CREDIT, FOUNDER } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
@@ -90,6 +91,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Lover of Deen Institution Online" },
       { name: "description", content: "Accessible Islamic learning: Tajweed, Namaz, Nikah and more through online programmes and resources." },
       { name: "author", content: "Lover of Deen Institution Online" },
+      { name: "founder", content: FOUNDER.name },
+      { name: "creator", content: DEVELOPER_CREDIT },
+      { name: "publisher", content: "Lover of Deen Institution Online" },
       { property: "og:title", content: "Lover of Deen Institution Online" },
       { property: "og:description", content: "Accessible Islamic learning through programmes, resources and community service." },
       { property: "og:type", content: "website" },
@@ -106,6 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "author", href: "/humans.txt", type: "text/plain" },
       { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
       { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "192x192" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
