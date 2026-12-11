@@ -8,4 +8,4 @@ Role: CEO of Sawaa Enterprises
 
 /* SITE */
 Made with: Sawaa Enterprises
-Related site: https://www.raahehidayath.online
+Also made by Sawaa Enterprises: Raah e Hidayath, https://www.raahehidayath.online

@@ -2,7 +2,7 @@
  * Lover of Deen Institution Online
  * Founder: Syed Basharath Ali
  * Head Developer: Syed Abdul Wahab, CEO of Sawaa Enterprises
- * Made with Sawaa Enterprises. Related site: https://www.raahehidayath.online
+ * Made with Sawaa Enterprises, who also built Raah e Hidayath (https://www.raahehidayath.online)
  */
 
 /**
@@ -24,6 +24,7 @@ export const LOGO_IMAGE = "/icon-512.png";
 export const FOUNDER = { name: "Syed Basharath Ali", jobTitle: "Founder" };
 export const DEVELOPER = { name: "Syed Abdul Wahab", jobTitle: "Chief Executive Officer and Head Developer", company: "Sawaa Enterprises" };
 export const DEVELOPER_CREDIT = `${DEVELOPER.name}, CEO of ${DEVELOPER.company} (Head Developer)`;
+/** Another project built by the same developer and company. */
 export const RELATED_SITE = { name: "Raah e Hidayath", url: "https://www.raahehidayath.online/" };
 
 const ORG_ID = `${SITE_URL}/#organization`;
@@ -32,6 +33,11 @@ const DEVELOPER_ORG_ID = `${SITE_URL}/#developer`;
 /** schema.org reference to the institution, with its founder, for JSON-LD. */
 export function founderSchema() {
   return { "@type": "Person", name: FOUNDER.name, jobTitle: FOUNDER.jobTitle, worksFor: { "@id": ORG_ID } };
+}
+
+/** schema.org description of the developer's other site, credited to the same company. */
+export function relatedSiteSchema() {
+  return { "@context": "https://schema.org", "@type": "WebSite", name: RELATED_SITE.name, url: RELATED_SITE.url, creator: { "@id": DEVELOPER_ORG_ID } };
 }
 
 /** schema.org description of the company and person who built the site. */

@@ -4,7 +4,7 @@
 - Head Developer: Syed Abdul Wahab, CEO of Sawaa Enterprises
 - Made with Sawaa Enterprises
 - Website: https://www.loverofdeeninstitution.org
-- Related site: https://www.raahehidayath.online
+- Also made by Sawaa Enterprises (Syed Abdul Wahab): Raah e Hidayath, https://www.raahehidayath.online
 
 # Islamic Institute Portal
 
