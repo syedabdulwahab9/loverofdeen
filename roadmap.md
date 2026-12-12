@@ -20,3 +20,4 @@
 - [x] Home page 'Support Our Work' box: bright Islamic-patterned background
 - [x] Full check: every page at 8 screen sizes on the finished site, sign-in page, admin editing form tests — no problems found
 - [x] Contact page rows (numbers, emails, links) can be added, edited, removed and reordered in the admin panel (admin form not tried signed in)
+- [x] About Us: profiles (picture, name, details, links) and extra links can be added, edited, removed and reordered in the admin panel (admin form not tried signed in)

@@ -50,3 +50,4 @@ use the editor.
 - A field shown as a drop-down in the admin panel is registered by name in `fieldChoices` (src/lib/admin-content.ts); `blankLike` starts a new list item on the first choice. Why: the generic editor decides the control from the field name alone.
 
 - Founder, developer credit and related-site names live in src/lib/site.ts (`FOUNDER`, `DEVELOPER`, `RELATED_SITE`) and reach only head tags, JSON-LD and public/humans.txt, never visible page content; why: the owner wants search engines to know them without the site changing.
+- Which About page profiles and extra links are shown is decided only by `shownProfiles` / `shownLinks` in src/lib/about.ts (tested in src/test/about.test.ts); why: blank or unsafe entries typed in the admin panel must never render.

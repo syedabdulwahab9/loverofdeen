@@ -19,11 +19,11 @@ export function socialIcon(name: string, link: string): LucideIcon {
 }
 
 /** Social accounts as small buttons, each with its logo and name. Entries without a usable link are left out. */
-export function SocialLinks({ items }: { items: { name: string; link: string }[] }) {
+export function SocialLinks({ items, align = "center" }: { items: { name: string; link: string }[]; align?: "center" | "start" }) {
   const shown = items.map((s) => ({ name: (s.name ?? "").trim(), href: safeLink(s.link) })).filter((s) => s.name && s.href);
   if (!shown.length) return null;
   return (
-    <ul className="mt-4 flex flex-wrap justify-center gap-2">
+    <ul className={`mt-4 flex flex-wrap gap-2 ${align === "center" ? "justify-center" : "justify-center sm:justify-start"}`}>
       {shown.map((s, i) => {
         const Icon = socialIcon(s.name, s.href);
         return (

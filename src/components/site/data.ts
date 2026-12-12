@@ -98,6 +98,13 @@ export const defaults = {
       { text: "We serve learners and prospective students, parents and families, and community members who wish to learn, grow and strengthen their Deen." },
       { text: "Our approach is clear, structured and welcoming: authentic teaching from the Qur’an and Sunnah, delivered with respect and care, alongside workshops with teachers and Islamic scholars." },
     ],
+    profilesEyebrow: "Profiles",
+    profilesTitle: "People and Stories",
+    // A profile appears on the page once it has a picture, a name or details. Keep one entry (with one link) here: the admin panel copies its shape for "Add".
+    profiles: [{ image: "", title: "", subtitle: "", description: "", links: [{ name: "", link: "" }] }],
+    linksTitle: "Useful Links",
+    // An extra link appears once it has both a name and an address.
+    links: [{ label: "", link: "" }],
   },
   mission: {
     eyebrow: "Vision and Mission",
