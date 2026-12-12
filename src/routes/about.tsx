@@ -23,7 +23,7 @@ function Page() {
         <Link to="/mission" className="inline-block font-display text-sm font-bold tracking-wider text-primary underline decoration-gold decoration-2 underline-offset-8">{c.linkText}</Link>
       </section>
       {profiles.length > 0 && (
-        <section className="bg-secondary/60 px-6 py-20">
+        <section className="bg-secondary/60 px-4 py-12 sm:px-6 sm:py-20">
           <div className="mx-auto max-w-5xl">
             {(c.profilesEyebrow || c.profilesTitle) && (
               <div className="mb-10 text-center">
@@ -31,14 +31,14 @@ function Page() {
                 {c.profilesTitle && <h2 className="mt-3 font-display text-2xl font-bold text-primary md:text-3xl">{c.profilesTitle}</h2>}
               </div>
             )}
-            <div className="space-y-8">
+            <div className="space-y-5 sm:space-y-8">
               {profiles.map((p, i) => (
-                <article key={i} className="grid gap-6 rounded-3xl border border-gold/40 bg-card p-6 shadow-elegant sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-8 sm:p-8">
-                  {p.image && <img src={p.image} alt={p.title} loading="lazy" className="mx-auto aspect-[4/5] w-full max-w-56 rounded-2xl object-cover ring-2 ring-gold/40" />}
+                <article key={i} className="grid gap-4 rounded-2xl border border-gold/40 bg-card p-5 shadow-elegant sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-start sm:gap-7 sm:rounded-3xl sm:p-7 md:grid-cols-[12rem_minmax(0,1fr)]">
+                  {p.image && <img src={p.image} alt={p.title} loading="lazy" className="mx-auto aspect-[4/5] w-32 rounded-xl object-cover ring-2 ring-gold/40 sm:w-full sm:rounded-2xl" />}
                   <div className={`min-w-0 text-center sm:text-left ${p.image ? "" : "sm:col-span-2"}`}>
-                    {p.title && <h3 className="font-display text-xl font-bold text-primary [overflow-wrap:anywhere]">{p.title}</h3>}
+                    {p.title && <h3 className="font-display text-lg font-bold text-primary sm:text-xl [overflow-wrap:anywhere]">{p.title}</h3>}
                     {p.subtitle && <p className="mt-1 text-sm font-semibold text-gold">{p.subtitle}</p>}
-                    {p.description && <p className="mt-4 whitespace-pre-line font-serif text-lg leading-relaxed text-foreground/85 [overflow-wrap:anywhere]">{p.description}</p>}
+                    {p.description && <p className="mt-3 whitespace-pre-line font-serif text-base leading-relaxed sm:mt-4 sm:text-lg text-foreground/85 [overflow-wrap:anywhere]">{p.description}</p>}
                     <SocialLinks items={p.links} align="start" />
                   </div>
                 </article>
